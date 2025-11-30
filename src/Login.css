@@ -1,0 +1,85 @@
+/* ====== BACKGROUND BIOACCESS ====== */
+body {
+  background: linear-gradient(135deg, #55AE43 0%, #1D7DD9 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+}
+
+/* ====== LOGIN BOX ====== */
+.login-container {
+  background: #ffffff;
+  width: 350px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.4s ease-out;
+  text-align: center;
+}
+
+/* Entrada suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-container h2 {
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #0054A6;
+}
+
+/* Inputs */
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  outline: none;
+  transition: 0.2s;
+}
+
+.login-container input:focus {
+  border-color: #1D7DD9;
+  box-shadow: 0 0 5px rgba(29, 125, 217, 0.4);
+}
+
+/* Botão */
+.login-container button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #55AE43, #1D7DD9);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-container button:hover {
+  transform: scale(1.03);
+}
+
+.login-container button:active {
+  transform: scale(0.97);
+}
+
+/* Link */
+.login-container a {
+  color: #1D7DD9;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-container a:hover {
+  text-decoration: underline;
+}

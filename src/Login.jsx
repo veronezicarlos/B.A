@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./App.css";
+import "./Login.css";
+
 
 const fakeApi = {
   users: JSON.parse(localStorage.getItem("users")) || [],
@@ -33,7 +34,7 @@ export default function Login() {
       localStorage.setItem("loggedUser", JSON.stringify(user));
       setMessageType("success");
       setMessage(`Bem-vindo, ${user.name}!`);
-      setTimeout(() => navigate("/dashboard"), 1500);
+      setTimeout(() => navigate("/bombonas"), 1500);
     } catch (err) {
       setMessageType("error");
       setMessage(err);

@@ -36,12 +36,12 @@ export default function Dashboard() {
     const gerarEquipamentos = () => {
       const fakeData = [
         { id: 1, nome: "Sensor Aliexpress", status: "Ativo", lat: 22.27441398053124, lng: 114.174102077177},
-        { id: 2, nome: "Câmera Trump", status: "Inativo", lat: 38.897859969648124,lng: -77.0364868876297 },
+        { id: 2, nome: "Câmera Trump", status: "Inativo", lat: 38.897859969648124, lng: -77.0364868876297 },
         { id: 3, nome: "Módulo SP", status: "Ativo", lat: -23.558, lng: -46.63 },
       ];
       return fakeData.map((eq) => ({
         ...eq,
-        status: Math.random() > 0.5 ? "Ativo" : "Inativo", // alterna o status
+        status: Math.random() > 0.5 ? "Ativo" : "Inativo",
       }));
     };
 
@@ -64,12 +64,44 @@ export default function Dashboard() {
   return (
     <div className="dashboard-container">
       <header className="dashboard-header">
-        <h1>Dashboard</h1>
-        <div>
-          <p>Bem-vindo, <strong>{user.name}</strong></p>
-          <button onClick={handleLogout}>Sair</button>
-        </div>
-      </header>
+  <h1>Dashboard</h1>
+
+  <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+    <p>Bem-vindo, <strong>{user.name}</strong></p>
+
+    {/* BOTÃO VOLTAR PARA BOMBONAS */}
+    <button
+      onClick={() => navigate("/bombonas")}
+      style={{
+        padding: "8px 16px",
+        background: "linear-gradient(90deg, #4baf1dff, #13cf71ff)",
+        color: "white",
+        border: "none",
+        borderRadius: "6px",
+        cursor: "pointer",
+        fontWeight: "bold",
+      }}
+    >
+     Voltar
+    </button>
+
+    {/* BOTÃO SAIR */}
+    <button
+      onClick={handleLogout}
+      style={{
+        padding: "8px 16px",
+        background: "#e63946",
+        color: "white",
+        border: "none",
+        borderRadius: "6px",
+        cursor: "pointer",
+        fontWeight: "bold",
+      }}
+    >
+      Sair
+    </button>
+  </div>
+</header>
 
       <main className="dashboard-main">
         <section className="equip-list">
@@ -93,6 +125,9 @@ export default function Dashboard() {
 
         <section className="equip-map">
           <h2>Mapa de Localização</h2>
+
+  
+
           <MapContainer
             center={[-23.653113046030906, -52.61336181534213]}
             zoom={13}
@@ -100,7 +135,7 @@ export default function Dashboard() {
           >
             <TileLayer
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+              attribution='&copy; OpenStreetMap'
             />
             {equipamentos.map((eq) => (
               <Marker key={eq.id} position={[eq.lat, eq.lng]}>
